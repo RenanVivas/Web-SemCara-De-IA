@@ -168,6 +168,8 @@ Motion serve à narrativa, não decora por decorar. Antes de empilhar as 4 ferra
 
 ## 9. Veja também
 
-- [`../mestre-de-design/SKILL.md`](../mestre-de-design/SKILL.md) — agente Mestre de Design: composição, 2D, 3D, vídeo programático e Godot.
+- [`../mestre-de-design/SKILL.md`](../mestre-de-design/SKILL.md) — agente Mestre de Design: composição, UI Craft, Figma/Photoshop, 2D, 3D, vídeo programático e Godot.
 - [`../mestre-de-design/references/anti-slop.md`](../mestre-de-design/references/anti-slop.md) — Impeccable e taste-skill para detectar e remover "AI slop" antes de entregar.
+- [`../mestre-de-design/references/ui-craft-registries.md`](../mestre-de-design/references/ui-craft-registries.md) — shadcn/ui, Base UI, Motion Primitives, Cult UI, React Bits, 21st.dev, Paper Shaders e Unicorn Studio sem cara de template SaaS.
+- [`../mestre-de-design/references/engenharia-reversa-inspecia.md`](../mestre-de-design/references/engenharia-reversa-inspecia.md) — protocolo com InspecIA e auditoria em 5 blocos para calibrar tokens e motion antes de criar.
 - [`../mestre-de-design/references/3d-web.md`](../mestre-de-design/references/3d-web.md) — Three.js com glTF, React Three Fiber, física e otimização de modelos.

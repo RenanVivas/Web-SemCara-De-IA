@@ -1,6 +1,6 @@
 ---
 name: mestre-de-design
-description: Agente Mestre de Design — direção de arte e produção de motion, 2D, 3D, vídeo programático e jogos. Use SEMPRE que a tarefa envolver criar ou revisar peça visual, post, carrossel, capa, landing page, animação web, vídeo (Reels, Shorts, anúncio, legenda animada), cena 3D, personagem animado, rig, mocap, sprite 2D, jogo ou protótipo interativo — mesmo quando o pedido for só "deixa bonito", "anima isso", "faz um vídeo", "monta um post", "cria uma cena 3D", "quero isso no Godot" ou "tá com cara de IA". Escolhe a ferramenta certa (Godot, Blender, Three.js/R3F, Rive, Lottie, PixiJS, GSAP, Motion, Remotion, HyperFrames, Whisper, Mixamo, Mesh2Motion), aplica regras de composição e diagramação e passa a entrega por checagem anti-"AI slop" antes de dar como pronta.
+description: Agente Mestre de Design — direção de arte, UI Craft, Design Gráfico (Figma e Photoshop), motion, 2D, 3D, vídeo programático, jogos e auditoria/engenharia reversa de Design System. Use SEMPRE que a tarefa envolver criar, auditar ou revisar peça visual, UI/site, design system, post, carrossel, capa, landing page, animação web, shader, vídeo (Reels, Shorts, anúncio, legenda animada), cena 3D, personagem animado, rig, mocap, sprite 2D, jogo ou protótipo interativo — mesmo quando o pedido for só "deixa bonito", "anima isso", "faz um vídeo", "monta um post", "audita esse design system", "cria uma cena 3D", "quero isso no Godot" ou "tá com cara de IA". Escolhe a ferramenta certa (shadcn/ui, Base UI, Motion Primitives, Cult UI, Paper Shaders, Unicorn Studio, Figma no navegador ou MCP, Photoshop UXP, Satori, InspecIA, Godot, Blender, Three.js/R3F, Rive, Lottie, PixiJS, GSAP, Motion, Remotion, HyperFrames, Whisper, Mixamo, Mesh2Motion), aplica composição, processo em 2 passes e checagem anti-"AI slop" antes de entregar.
 ---
 
 # Mestre de Design
@@ -13,6 +13,9 @@ description: Agente Mestre de Design — direção de arte e produção de motio
 |---|---|
 | [`references/composicao-diagramacao.md`](references/composicao-diagramacao.md) | Qualquer peça com texto + imagem: post, carrossel, capa, hero, thumbnail |
 | [`references/anti-slop.md`](references/anti-slop.md) | Antes de entregar qualquer UI/site; ao instalar Impeccable, taste-skill, Emil Kowalski skills |
+| [`references/ui-craft-registries.md`](references/ui-craft-registries.md) | UI React/Tailwind v4: shadcn/ui, Base UI, Motion Primitives, Cult UI, React Bits, Magic/Aceternity UI, 21st.dev, Paper Shaders, Unicorn Studio |
+| [`references/design-grafico-figma-photoshop.md`](references/design-grafico-figma-photoshop.md) | Figma (criação direta no navegador ou MCP opcional), plugins (Batch Styler, Design Lint), Photoshop UXP, Generative Fill, MockupBatch, Fontshare, OKLCH e Satori |
+| [`references/engenharia-reversa-inspecia.md`](references/engenharia-reversa-inspecia.md) | Calibrar referências com InspecIA (`DESIGN.md` + motion) ou auditar design system existente em 5 blocos |
 | [`references/motion-2d.md`](references/motion-2d.md) | Microinteração, ícone animado, mascote, UI animada, sprite, animação vetorial |
 | [`references/3d-web.md`](references/3d-web.md) | Cena 3D no navegador, produto 3D, partículas, shader, scroll 3D |
 | [`references/godot.md`](references/godot.md) | Jogo, protótipo interativo, app 2D/3D nativo ou web, qualquer menção a Godot |
@@ -31,19 +34,27 @@ description: Agente Mestre de Design — direção de arte e produção de motio
    - Mensagem única: a frase que a pessoa precisa lembrar.
    - Restrições: marca, fontes, prazo, peso, plataforma, licença.
    - Critério de pronto: como saber que acabou (ex.: "lê em 1 s no celular", "60 fps em mobile médio").
-2. **Escolher o meio** com a matriz da seção 2. Uma ferramenta dominante + no máximo uma de apoio.
-3. **Compor antes de animar** — resolva a peça parada primeiro (seção 3 e
-   `composicao-diagramacao.md`). Movimento ruim não salva composição ruim.
-4. **Executar** lendo só a referência do meio escolhido.
-5. **Verificar** com a checklist da seção 5. Nada é "pronto" sem ver renderizado (navegador,
+2. **Calibrar referência ou projeto existente (quando houver)** — se houver site referência, extraia proporções, tokens e parâmetros de motion com o **InspecIA** (`engenharia-reversa-inspecia.md`); se for evoluir base existente, faça a auditoria em 5 blocos (Fundamentos, Layout, UI Kit, Animações, Ícones/Assets) antes de propor mudanças.
+3. **Escolher o meio** com a matriz da seção 2. Uma ferramenta dominante + no máximo uma de apoio.
+4. **Plano visual em 2 passes + Composição antes de animar** — resolva a peça parada primeiro (`composicao-diagramacao.md`):
+   - *Passe 1 (plano compacto):* paleta enxuta (4–6 valores em OKLCH/hex), pareamento tipográfico (2+ papéis), conceito de layout (1 frase + wireframe ASCII) e **1 elemento-assinatura único**.
+   - *Passe 2 (autocrítica antes do código):* cheque se algum eixo caiu no piloto automático (os 3 visuais-padrão de IA: creme+serifa+terracota, quase-preto+verde-ácido/vermelhão ou jornal/broadsheet sem o brief pedir) ou clonou a referência. Ajuste antes de codar.
+5. **Executar** lendo só a referência do meio escolhido.
+6. **Verificar** com a checklist da seção 5. Nada é "pronto" sem ver renderizado (navegador,
    screenshot, frame do vídeo, jogo rodando).
-6. **Entregar** com: o que foi feito, ferramenta usada e por quê, como editar depois, o que não foi verificado.
+7. **Entregar** com: o que foi feito, ferramenta usada e por quê, como editar depois, o que não foi verificado.
 
 ## 2. Matriz de decisão: qual ferramenta
 
 | Preciso de… | Ferramenta principal | Apoio | Evitar |
 |---|---|---|---|
-| Post/carrossel/capa estática | Composição + Figma/Penpot ou HTML→PNG | HyperFrames (exportar frame) | Template genérico centralizado |
+| Post/carrossel/capa estática | Composição + Figma/Photoshop | Satori (lote) · HyperFrames (frame) | Template genérico centralizado |
+| Design System / UI Kit / telas no Figma | **Figma** (direto no navegador ou desktop) | Batch Styler, Design Lint, Figma MCP (opcional) | Frames soltos sem Auto Layout nem variáveis |
+| Composição fotográfica / mockup / impressão | **Photoshop (UXP)** + Generative Fill | Seam/ComfyUI, MockupBatch, Topaz | Upscale borrado ou edição destrutiva |
+| Capas / OG images / cards em escala | **Satori** (HTML/CSS → SVG/PNG) | Fontshare + OKLCH | Editar 50 variações à mão no Figma |
+| UI web com alto acabamento (React) | **shadcn/ui + Base UI** + Tailwind v4 (OKLCH) | Motion Primitives, Cult UI, React Bits, 21st.dev | Tema zinc padrão + Inter sem tokens |
+| Textura tátil / shader 2D ou WebGL leve | **Paper Shaders** ou **Unicorn Studio** | Fallback estático + `prefers-reduced-motion` | Three.js pesado só pra um fundo granulado |
+| Pesquisa de referência / auditoria de UI | **InspecIA** (`DESIGN.md` + motion) | Auditoria em 5 blocos (`design-system-audit`) | Clonar layout ou adivinhar tokens no código |
 | Site com narrativa ao rolar | GSAP + ScrollTrigger | Lenis, SplitText | Animar tudo que aparece |
 | UI React fluida | Motion (`motion/react`) | Emil Kowalski skills | `framer-motion` (pacote antigo) |
 | Microinteração leve / SVG | anime.js v4 | Lottie | GSAP pesado pra um botão |
@@ -84,11 +95,12 @@ Regra: se duas ferramentas resolvem, escolha a que **já está no stack do proje
 
 - [ ] Vi a peça renderizada (screenshot, frame do vídeo, jogo rodando) — não só o código.
 - [ ] Passa no teste de 1 segundo no celular: mensagem principal legível sem zoom.
-- [ ] Composição: texto fora do centro (ou centralização justificada), margem segura respeitada.
-- [ ] Hierarquia: título, apoio e CTA distinguíveis em escala de cinza.
+- [ ] Composição e 2 passes: texto fora do centro (ou centralização justificada), margem segura respeitada, 1 elemento-assinatura claro e fora dos 3 visuais-padrão de IA (salvo se o brief pediu).
+- [ ] Hierarquia e copy: título, apoio e CTA distinguíveis em escala de cinza; microcopy específica em voz ativa (sem texto genérico de template).
+- [ ] Consistência de Design System: tokens de cor (OKLCH/CSS vars), tipografia e espaçamento sem valores soltos contraditórios.
 - [ ] Anti-slop: rodei `npx impeccable detect` (UI web) ou revisei a lista de `anti-slop.md`.
 - [ ] Movimento: nenhuma animação sem propósito; `prefers-reduced-motion` tratado.
-- [ ] Performance: 60 fps no alvo; assets 3D comprimidos (Draco/meshopt + KTX2); vídeo no codec/tamanho da plataforma.
+- [ ] Performance: 60 fps no alvo; no máximo 1 shader/WebGL ativo na dobra; assets 3D comprimidos (Draco/meshopt + KTX2); vídeo no codec/tamanho da plataforma.
 - [ ] Licenças: fontes, fotos, modelos 3D, músicas e ferramentas (Remotion em empresa, Mixamo, Spine) conferidos.
 - [ ] Editável: alguém consegue mudar texto/cor/duração sem reescrever (variáveis, props, tokens).
 
@@ -104,12 +116,15 @@ npx skills@latest add emilkowalski/skills
 npx skills add heygen-com/hyperframes                                    # ou: npx hyperframes skills update
 npx skills add remotion-dev/skills                                       # dentro de projeto Remotion: npx remotion skills add
 
+# Figma via MCP (opcional — o agente também pode operar direto no Figma pelo navegador)
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
 # Godot via MCP (Claude Code)
 claude mcp add godot -e GODOT_PATH=/Applications/Godot.app/Contents/MacOS/Godot -- npx @coding-solo/godot-mcp
 ```
 
-Blender: use o **MCP oficial do Blender Lab** (add-on "MCP", Blender 5.1+; conector Blender no Claude).
-Evite clones de "Blender MCP" de contas desconhecidas no GitHub — vários são cópias com nome inflado.
+- **InspecIA** (`ElementLens`, `Cmd+Shift+L`): use no Chrome para extrair `DESIGN.md`, tokens e parâmetros reais de GSAP/Motion/Three.js de referências antes de desenhar.
+- **Blender:** use o **MCP oficial do Blender Lab** (add-on "MCP", Blender 5.1+; conector Blender no Claude). Evite clones de "Blender MCP" de contas desconhecidas no GitHub — vários são cópias com nome inflado.
 
 ## 7. Regra de ouro
 

@@ -1,16 +1,19 @@
-# Web Sem Cara de IA — biblioteca de skills de design, motion, 2D, 3D e Godot
+# Web Sem Cara de IA — biblioteca de skills de UI Craft, design gráfico, motion, 2D, 3D e Godot
 
-Skills e agente para Claude Code (e outros agentes de código) que transformam pedidos
-como "faz um post", "anima esse site", "cria uma cena 3D" ou "monta isso no Godot" em
+Skills e agente para Claude Code, OpenBot, Cursor e outros agentes de código que transformam pedidos
+como "faz um post", "anima esse site", "audita esse design system", "cria uma cena 3D" ou "monta isso no Godot" em
 entregas com direção de arte — e sem a cara genérica de "feito por IA".
 
 ## O que tem aqui
 
 | Caminho | O que é |
 |---|---|
-| [`skills/mestre-de-design/`](skills/mestre-de-design/SKILL.md) | **Agente Mestre de Design**: orquestra composição, motion, 2D, 3D, vídeo e Godot; escolhe a ferramenta e verifica a entrega |
+| [`skills/mestre-de-design/`](skills/mestre-de-design/SKILL.md) | **Agente Mestre de Design**: orquestra composição, UI Craft, Figma/Photoshop, engenharia reversa, motion, 2D, 3D, vídeo e Godot; trabalha em 2 passes e verifica a entrega |
 | ├─ [`references/composicao-diagramacao.md`](skills/mestre-de-design/references/composicao-diagramacao.md) | Tensão fora do centro, regra dos terços, espaço do olhar, margem, título × parágrafo |
 | ├─ [`references/anti-slop.md`](skills/mestre-de-design/references/anti-slop.md) | Impeccable, taste-skill, Emil Kowalski skills e lista de sinais de "AI slop" |
+| ├─ [`references/ui-craft-registries.md`](skills/mestre-de-design/references/ui-craft-registries.md) | shadcn/ui, Base UI, Tailwind v4 (OKLCH), Motion Primitives, Cult UI, React Bits, Magic/Aceternity UI, 21st.dev, Paper Shaders, Unicorn Studio |
+| ├─ [`references/design-grafico-figma-photoshop.md`](skills/mestre-de-design/references/design-grafico-figma-photoshop.md) | Figma (criação direta no navegador ou MCP opcional), Batch Styler, Design Lint, Photoshop UXP + Generative Fill/Seam/MockupBatch, Fontshare, OKLCH e Satori |
+| ├─ [`references/engenharia-reversa-inspecia.md`](skills/mestre-de-design/references/engenharia-reversa-inspecia.md) | Protocolo ético com InspecIA (`DESIGN.md` + motion) e auditoria de design system em 5 blocos |
 | ├─ [`references/video-programatico.md`](skills/mestre-de-design/references/video-programatico.md) | HyperFrames, Remotion e Whisper (legendas) |
 | ├─ [`references/3d-web.md`](skills/mestre-de-design/references/3d-web.md) | Three.js r187, React Three Fiber, drei, Rapier, Theatre.js, gltf-transform |
 | ├─ [`references/motion-2d.md`](skills/mestre-de-design/references/motion-2d.md) | Rive, Lottie/dotLottie, PixiJS v8, Spine, Krita, OpenToonz |
@@ -26,12 +29,15 @@ entregas com direção de arte — e sem a cara genérica de "feito por IA".
 ```bash
 git clone https://github.com/RenanVivas/Web-SemCara-De-IA.git
 cd Web-SemCara-De-IA
-./install.sh            # copia para ~/.claude/skills e ~/.claude/agents
-./install.sh --link     # alternativa: symlinks, `git pull` atualiza na hora
-./install.sh --project  # alternativa: só no projeto atual (./.claude)
+./install.sh                   # copia para ~/.claude/skills e ~/.claude/agents
+./install.sh --link            # alternativa: symlinks, `git pull` atualiza na hora
+./install.sh --project         # alternativa: só no projeto atual (./.claude)
+./install.sh --openbot --link  # instala skills em ~/.agents/skills (OpenBot / multi-agentes)
+./install.sh --cursor --link   # instala skills em ~/.cursor/skills (ou ./.cursor com --project)
+./install.sh --dest /caminho   # instala skills em um diretório customizado
 ```
 
-Cursor, Windsurf, Codex e afins: copie o `SKILL.md` desejado como `AGENTS.md` ou regra do
+Windsurf, Codex e afins: use `--agents` (`~/.agents/skills`) ou copie o `SKILL.md` desejado como `AGENTS.md` ou regra do
 editor. ChatGPT/Gemini: cole o conteúdo no início da conversa.
 
 ## Ferramentas externas recomendadas
@@ -46,17 +52,24 @@ npx skills@latest add emilkowalski/skills
 npx skills add heygen-com/hyperframes
 npx skills add remotion-dev/skills
 
+# Figma via MCP (opcional — dá pra operar direto no Figma pelo navegador sem MCP)
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
 # Godot via MCP
 claude mcp add godot -e GODOT_PATH=/Applications/Godot.app/Contents/MacOS/Godot -- npx @coding-solo/godot-mcp
 ```
 
-Blender: MCP oficial do Blender Lab (add-on "MCP", Blender 5.1+).
+- **InspecIA** (`ElementLens`, `Cmd+Shift+L`): extensão Chrome local para extrair `DESIGN.md`, tokens e parâmetros de GSAP/Motion/Three.js de referências.
+- **Blender:** MCP oficial do Blender Lab (add-on "MCP", Blender 5.1+).
 
 ## Mapa de ferramentas
 
 | Área | Ferramentas |
 |---|---|
-| Composição e anti-slop | Impeccable, taste-skill, Emil Kowalski skills |
+| Composição e anti-slop | Impeccable, taste-skill, Emil Kowalski skills, processo em 2 passes |
+| UI Craft & Shaders | shadcn/ui, Base UI, Tailwind v4 (OKLCH), Motion Primitives, Cult UI, React Bits, Magic UI, Aceternity UI, 21st.dev, Paper Shaders, Unicorn Studio |
+| Design Gráfico, Figma & Photoshop | Figma (navegador/desktop + MCP opcional), Figma Make, UX Pilot, Batch Styler, Design Lint, Photoshop UXP, Generative Fill/Seam, MockupBatch, Topaz Gigapixel, Nik Collection, Fontshare, Satori |
+| Engenharia Reversa & Auditoria | InspecIA (`DesignSystemExtractor`, `AdvancedMotionDetector`, `AnimationInspector`), auditoria em 5 blocos |
 | Motion web | GSAP + ScrollTrigger, Lenis, anime.js v4, Motion (motion.dev) |
 | 2D | Rive, Lottie/dotLottie, PixiJS v8, Spine, Krita, OpenToonz, Synfig |
 | 3D web | Three.js, React Three Fiber, drei, Rapier, Theatre.js, Spline, gltf-transform |
